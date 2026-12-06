@@ -448,6 +448,12 @@ async function loadAccountDeletionRequests() {
     .from("account_deletion_requests")
     .select("id, status, reviewer_note, reviewed_at, created_at")
     .order("created_at", { ascending: false });
+  if (error?.code === "PGRST205") {
+    document.getElementById("request-account-deletion").disabled = true;
+    document.getElementById("account-deletion-status").textContent =
+      "Account deletion requests are unavailable. Apply the latest schema.sql in Supabase SQL Editor to enable them.";
+    return;
+  }
   if (error) throw error;
 
   const pendingRequest = requests.find((request) => request.status === "pending");
