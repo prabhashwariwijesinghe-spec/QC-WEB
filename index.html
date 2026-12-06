@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171514">
+  <meta name="description" content="Discover professional cake education at The Queen of Cake's Academy & Campus by Dr. Ishara Diyagama. Explore courses, student work, and academy locations.">
+  <title>The Queen of Cake's Academy & Campus | Learn. Create. Achieve.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      const search = new URLSearchParams(window.location.search);
+      const hash = new URLSearchParams(window.location.hash.slice(1));
+      const type = search.get("type") || hash.get("type");
+      const authMode = type === "recovery" || type === "password_recovery"
+        ? "recovery"
+        : "invite";
+      const isAuthCallback = ["invite", "recovery", "password_recovery"].includes(type) ||
+        hash.has("access_token") ||
+        hash.has("token_hash") ||
+        search.has("access_token") ||
+        search.has("token_hash") ||
+        search.has("code") ||
+        hash.has("error") ||
+        search.has("error");
+      if (!isAuthCallback) return;
+
+      search.set("auth", authMode);
+      const callbackUrl = new URL("lms.html", window.location.href);
+      callbackUrl.search = search.toString();
+      callbackUrl.hash = window.location.hash;
+      window.location.replace(callbackUrl.toString());
+    })();
+  </script>
+  <script src="academy-data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="The Queen of Cake's Academy & Campus home">
+        <img class="brand-logo" id="brand-logo" src="assets/QC%20ACADEMY%20LOGO.jpeg" alt="Official logo of The Queen of Cake's Academy">
+        <span class="brand-wordmark"><span>THE QUEEN OF CAKE'S</span><strong>ACADEMY <i>&</i> CAMPUS</strong><small>BY DR. ISHARA DIYAGAMA</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#about">Our story</a><a href="#courses">Courses</a><a href="#branches">Branches</a>
+        <a href="#gallery">Gallery</a><a href="#graduation">Graduation</a><a class="nav-cta" href="lms.html">Student / staff login <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=2200&amp;q=88" alt="Carefully decorated celebration cake" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A school for the art of cake</p>
+        <h1 id="hero-title">Learn. Create.<br><em>Achieve.</em></h1>
+        <p class="hero-copy">Transform Your Passion for Baking into Professional Excellence.</p>
+        <div class="hero-actions"><a class="button button-red" href="#courses">Explore courses <span aria-hidden="true">↗</span></a><a class="button button-outline-light" href="#register">Register your interest</a></div>
+      </div>
+      <div class="hero-aside"><span>BAKING &nbsp; / &nbsp; CRAFT &nbsp; / &nbsp; POSSIBILITY</span><span>01 — 06</span></div>
+      <a class="hero-scroll" href="#about" aria-label="Scroll to discover">SCROLL TO DISCOVER <span>↓</span></a>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div class="intro-label"><span class="eyebrow"><span class="eyebrow-line"></span> An introduction</span><span class="section-number">01 / OUR STORY</span></div>
+      <div class="intro-main">
+        <h2 class="display-heading">Where a love of baking<br>becomes <em>your next chapter.</em></h2>
+        <div class="intro-columns">
+          <p class="intro-lead">Welcome to The Queen of Cake's Academy & Campus — a place to explore cake craft, develop your skills, and take your next step with confidence.</p>
+          <div class="intro-note">
+            <p>Created by Dr. Ishara Diyagama, our academy brings aspiring bakers together to learn, make, and discover the possibilities of cake artistry.</p>
+            <a class="text-link" href="#approach">Discover how we teach <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-band" id="approach">
+      <div class="story-photo"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&amp;fit=crop&amp;w=1050&amp;q=85" alt="A baker preparing ingredients in a bright kitchen" loading="lazy"></div>
+      <div class="story-content">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Our approach</p>
+        <h2>Make room<br>for <em>imagination.</em></h2>
+        <p>We believe learning cake artistry should be hands-on, thoughtful, and rewarding. Our courses are designed around learning by doing, building creative confidence, and supporting every student's individual journey.</p>
+        <div class="story-pillars"><div><span>01</span><strong>Our vision</strong><p>Inspire a lifelong appreciation of baking and cake artistry.</p></div><div><span>02</span><strong>Our mission</strong><p>Give students opportunities to learn, create, and grow their craft.</p></div></div>
+      </div>
+    </section>
+
+    <section class="courses-section section-wrap" id="courses">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> Find your starting point</p><h2 class="display-heading">Courses for a craft<br>in <em>constant bloom.</em></h2></div>
+        <p>Explore a learning path that suits your goals. Contact us for the current schedule, course duration, and availability.</p>
+      </div>
+      <div class="course-grid" id="course-grid"></div>
+    </section>
+
+    <section class="branches-section" id="branches">
+      <div class="section-wrap">
+        <div class="section-heading branches-heading">
+          <div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Learn close to home</p><h2 class="display-heading">Find your<br><em>campus.</em></h2></div>
+          <p>Get in touch to confirm branch addresses, upcoming classes, and course availability at your preferred location.</p>
+        </div>
+        <div class="branch-grid" id="branch-grid"></div>
+      </div>
+    </section>
+
+    <section class="gallery-section section-wrap" id="gallery">
+      <div class="section-heading gallery-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> Work in progress & finished masterpieces</p><h2 class="display-heading">A little taste of<br><em>what we create.</em></h2></div>
+        <p>A collection of cake creations, student projects, and moments from academy life.</p>
+      </div>
+      <div class="gallery-filters" role="group" aria-label="Filter gallery">
+        <button class="filter-chip is-active" data-filter="All" type="button">All work <span>06</span></button>
+        <button class="filter-chip" data-filter="Cake Creations" type="button">Cake creations</button>
+        <button class="filter-chip" data-filter="Student Projects" type="button">Student projects</button>
+        <button class="filter-chip" data-filter="Cake Decorating" type="button">Cake decorating</button>
+        <button class="filter-chip" data-filter="Baking Activities" type="button">Baking activities</button>
+        <button class="filter-chip" data-filter="Academy Events" type="button">Academy events</button>
+        <button class="filter-chip" data-filter="Special Moments" type="button">Special moments</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-foot"><span>Every detail has a story.</span><button class="text-link gallery-manage-link" type="button" data-open-manager>Add your academy photos <span>↗</span></button></div>
+    </section>
+
+    <section class="graduation-section" id="graduation">
+      <div class="graduation-pattern" aria-hidden="true"></div>
+      <div class="section-wrap graduation-wrap">
+        <div class="graduation-copy">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A moment worth remembering</p>
+          <h2 class="display-heading">Celebrating<br><em>Excellence &<br>Achievement</em></h2>
+          <p class="graduation-lead">Recognising dedication, creativity, and professional growth.</p>
+          <p>Every milestone represents hours of practice, a growing creative voice, and a student's own story. We are proud to celebrate the people and moments that make our academy community special.</p>
+          <a class="button button-outline-light" href="#register">Start your own journey <span aria-hidden="true">↗</span></a>
+          <div class="grad-illustration" aria-hidden="true"><svg viewBox="0 0 124 90" fill="none"><path d="M7 29 60 8l54 21-54 21L7 29Z" stroke="currentColor" stroke-width="2"/><path d="M27 37v20c20 13 47 13 67 0V37M115 30v28" stroke="currentColor" stroke-width="2"/><circle cx="115" cy="63" r="4" fill="currentColor"/><path d="m60 72 3 6 6 1-4 5 1 5-6-3-5 3 1-6-4-4 6-1 2-6Z" fill="#A92F37"/></svg><span>A celebration of what you can do.</span></div>
+        </div>
+        <div class="graduation-gallery">
+          <div class="grad-slider" id="grad-slider"></div>
+          <div class="slider-controls"><span class="slider-count" id="slider-count">01 / 04</span><div><button class="slider-arrow" type="button" data-slide="-1" aria-label="Previous graduation photo">←</button><button class="slider-arrow" type="button" data-slide="1" aria-label="Next graduation photo">→</button></div></div>
+          <div class="grad-caption"><span>THE MOMENTS THAT MATTER</span><span>Student achievements & graduation memories</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reasons-section section-wrap">
+      <div class="section-heading reasons-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> Thoughtfully made for you</p><h2 class="display-heading">A place to learn.<br><em>Room to become.</em></h2></div>
+        <p>A welcoming learning environment built around your creativity, your ambitions, and the pleasure of making something by hand.</p>
+      </div>
+      <div class="reasons-grid">
+        <article class="reason-card"><span>01</span><h3>Professional cake education</h3><p>Explore a structured range of courses for every stage of your learning journey.</p></article>
+        <article class="reason-card"><span>02</span><h3>Practical learning experience</h3><p>Develop your skills through making, experimenting, and learning by doing.</p></article>
+        <article class="reason-card"><span>03</span><h3>Experienced instructors</h3><p>Learn with guidance and encouragement as you find your own creative voice.</p></article>
+        <article class="reason-card"><span>04</span><h3>Learning that fits the course</h3><p>Level 01 is taught in person. Level 02 classes are online.</p></article>
+        <article class="reason-card"><span>05</span><h3>Student support</h3><p>Get helpful information and assistance as you explore your next step.</p></article>
+        <article class="reason-card"><span>06</span><h3>Creative development</h3><p>Discover new techniques and explore the details that make each creation yours.</p></article>
+        <article class="reason-card"><span>07</span><h3>Professional growth</h3><p>Build your confidence, refine your craft, and grow at your own pace.</p></article>
+      </div>
+    </section>
+
+    <section class="registration-section" id="register">
+      <div class="registration-photo"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="A beautiful arrangement of handmade cupcakes" loading="lazy"><div class="photo-caption"><span>THE FIRST STEP IS YOURS</span><span>Tell us what inspires you.</span></div></div>
+      <div class="registration-form-wrap">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Your next chapter starts here</p>
+        <h2 class="display-heading">Let's make<br><em>something wonderful.</em></h2>
+        <p class="form-intro">Share a few details and our team can help you find the right course and campus.</p>
+        <form class="registration-form" id="registration-form">
+          <div class="form-row"><label>Full name<input name="name" autocomplete="name" placeholder="Your full name" required></label><label>WhatsApp number<input name="whatsapp" autocomplete="tel" type="tel" placeholder="+94" required></label></div>
+          <label>Email address<input name="email" autocomplete="email" type="email" placeholder="you@example.com" required></label>
+          <div class="form-row"><label>Preferred course<select name="course" required><option value="" disabled selected>Select a course</option></select></label><label>Preferred branch<select name="branch" required><option value="" disabled selected>Select a branch</option></select></label></div>
+          <label>Learning method<select name="method" required disabled><option value="" disabled selected>Select a course first</option></select></label>
+          <label>Your message<textarea name="message" rows="3" placeholder="Tell us what you'd love to learn…"></textarea></label>
+          <div class="form-submit"><button class="button button-red" type="submit">Register your interest <span aria-hidden="true">↗</span></button><span>We'll be in touch to talk through your options.</span></div>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-heading"><p class="eyebrow"><span class="eyebrow-line"></span> Questions, ideas, big plans?</p><h2 class="display-heading">We'd love to<br><em>hear from you.</em></h2><p>Reach out for course information, branch details, or help choosing where to begin.</p><a class="button button-dark" id="contact-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp <span aria-hidden="true">↗</span></a></div>
+      <div class="contact-details">
+        <div><span class="contact-label">TELEPHONE</span><a data-contact="phone" href="tel:+94707553410">0707553410</a></div>
+        <div><span class="contact-label">WHATSAPP</span><a data-contact="whatsapp" href="https://wa.me/94707553410">0707553410 ↗</a></div>
+        <div><span class="contact-label">EMAIL</span><a data-contact="email" href="https://wa.me/94707553410">Email details on request · WhatsApp ↗</a></div>
+        <div><span class="contact-label">FACEBOOK PAGE</span><a data-contact="facebook" href="https://www.facebook.com/search/top?q=The%20Queen%20Of%20Cake%27s%20Academy" target="_blank" rel="noopener noreferrer">The Queen Of Cake's Academy ↗</a></div>
+        <div class="contact-social"><span class="contact-label">TIKTOK</span><div><a data-contact="tiktok" href="https://www.tiktok.com/search?q=The%20Queen%20Of%20Cake%27s%20Academy" target="_blank" rel="noopener noreferrer">The Queen Of Cake's Academy ↗</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand brand-footer" href="#top"><img class="brand-logo" id="footer-logo" src="assets/QC%20ACADEMY%20LOGO.jpeg" alt="" aria-hidden="true"><span class="brand-wordmark"><span>THE QUEEN OF CAKE'S</span><strong>ACADEMY <i>&</i> CAMPUS</strong><small>BY DR. ISHARA DIYAGAMA</small></span></a><p>A place to learn, create, and discover the art of cake.</p></div>
+      <div class="footer-links"><span class="footer-label">EXPLORE</span><a href="#about">Our story</a><a href="#courses">Our courses</a><a href="#branches">Our branches</a><a href="#gallery">Student gallery</a><a href="#graduation">Graduation</a></div>
+      <div class="footer-links"><span class="footer-label">GET IN TOUCH</span><a href="#register">Register your interest</a><a href="#contact">Contact the academy</a><a href="lms.html">Student & staff LMS login ↗</a><a href="https://www.facebook.com/search/top?q=The%20Queen%20Of%20Cake%27s%20Academy" data-contact="facebook" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.tiktok.com/search?q=The%20Queen%20Of%20Cake%27s%20Academy" data-contact="tiktok" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a id="footer-whatsapp" href="https://wa.me/94707553410" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+      <div class="footer-mark" aria-hidden="true"><span>Q</span><i>OF CAKE</i></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="current-year"></span> THE QUEEN OF CAKE'S ACADEMY & CAMPUS</span><span>MADE WITH CARE <b>♥</b> FOR THE ART OF CAKE</span><a href="#top">BACK TO TOP ↑</a></div>
+  </footer>
+
+  <button class="manage-button" type="button" data-open-manager aria-label="Open website content and photo manager">Manage site <span aria-hidden="true">✳</span></button>
+
+  <dialog class="media-dialog" id="media-dialog" aria-labelledby="manager-title">
+    <div class="dialog-header"><div><p class="eyebrow"><span class="eyebrow-line"></span> Your academy, your story</p><h2 id="manager-title">Manage your site</h2></div><button class="dialog-close" type="button" aria-label="Close site manager">×</button></div>
+    <p class="dialog-intro">Upload your official logo and academy photos, or switch on editing to update the visible text. Changes are saved in this browser.</p>
+    <div class="manager-tabs" role="tablist"><button class="manager-tab is-active" role="tab" aria-selected="true" data-tab="photos">Photos & logo</button><button class="manager-tab" role="tab" aria-selected="false" data-tab="content">Edit page text</button></div>
+    <div class="manager-panel" id="photos-panel">
+      <label class="upload-field">OFFICIAL ACADEMY LOGO<input id="logo-upload" type="file" accept="image/*"><span class="upload-hint">Upload your original logo. It will be displayed without recolouring or alteration.</span></label>
+      <label class="upload-field">ADD PHOTOS TO GALLERY<input id="gallery-upload" type="file" accept="image/*" multiple><span class="upload-hint">Select multiple images. Original cake colours are preserved.</span></label>
+      <label class="upload-field">GALLERY CATEGORY<select id="upload-category"><option>Cake Creations</option><option>Student Projects</option><option>Cake Decorating</option><option>Baking Activities</option><option>Academy Events</option><option>Special Moments</option></select></label>
+      <label class="upload-field">ADD GRADUATION PHOTOS<input id="graduation-upload" type="file" accept="image/*" multiple><span class="upload-hint">Add several ceremony or student achievement photographs.</span></label>
+      <p class="manager-status" id="upload-status" aria-live="polite"></p>
+      <p class="storage-note">Your uploaded images are saved on this device in this browser. Add official contact details by editing the visible text on the page.</p>
+    </div>
+    <div class="manager-panel" id="content-panel" hidden>
+      <p class="editor-hint">Choose what you would like to update. Editable page text is highlighted while editing.</p>
+      <button class="button button-dark editor-toggle" id="editor-toggle" type="button">Turn on text editing</button>
+      <button class="text-link clear-edits" id="clear-edits" type="button">Reset saved text changes</button>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox-dialog" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo">←</button><figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">→</button></dialog>
+</body>
+</html>

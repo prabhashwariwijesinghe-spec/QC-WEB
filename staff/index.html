@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171514">
+  <meta name="description" content="Protected staff dashboard for The Queen of Cake's Academy & Campus.">
+  <title>Staff Dashboard | The Queen of Cake's Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../lms.css">
+  <link rel="stylesheet" href="staff-dashboard.css">
+</head>
+<body class="lms-page staff-page">
+  <a class="skip-link" href="#staff-dashboard">Skip to staff dashboard</a>
+  <header class="lms-header">
+    <a class="lms-brand" href="../index.html">
+      <img src="../assets/QC%20ACADEMY%20LOGO.jpeg" alt="The Queen of Cake's Academy official logo">
+      <span><strong>THE QUEEN OF CAKE'S</strong><small>ACADEMY & CAMPUS · BY DR. ISHARA DIYAGAMA</small></span>
+    </a>
+    <label class="portal-language-picker" for="portal-language"><span>Language</span><select id="portal-language" aria-label="Choose portal language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+    <a class="lms-back-link" href="../index.html">Back to academy <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="staff-gate" id="staff-gate" role="status">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Secure staff access</p>
+      <h1 class="display-heading">Verifying your<br><em>academy account.</em></h1>
+      <p id="staff-gate-message">Checking your signed-in account and database role before loading student records.</p>
+      <a class="button button-dark" href="../lms.html#staff-portal">Staff sign in</a>
+    </section>
+
+    <div id="staff-dashboard" hidden>
+      <section class="staff-hero">
+        <div>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Protected staff workspace</p>
+          <h1>Review with<br><em>confidence.</em></h1>
+          <p>Review Level 01 and Level 02 applications, confirm Level 01 completion, approve monthly payments, and publish protected learning materials.</p>
+        </div>
+        <div class="staff-identity">
+          <span class="auth-index">SIGNED IN AS</span>
+          <strong id="staff-email">Academy staff</strong>
+          <span id="staff-role"></span>
+          <button type="button" class="button button-outline-light" id="staff-sign-out">Sign out</button>
+        </div>
+      </section>
+
+      <section class="staff-main">
+        <div class="staff-page-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Student enrollment · Level 01 & Level 02</p>
+            <h2 class="display-heading">Application<br><em>reviews.</em></h2>
+          </div>
+          <p>Payment files are stored privately. Their links expire after five minutes. Every review and Level 01 completion decision is recorded against your staff account.</p>
+        </div>
+        <div class="staff-alert" id="staff-alert" role="alert" hidden></div>
+        <div class="staff-summary" aria-live="polite">
+          <span id="application-count">Loading registrations…</span>
+          <button type="button" class="button button-dark" id="refresh-applications">Refresh list</button>
+        </div>
+        <div class="review-list staff-review-list" id="staff-applications"></div>
+
+        <section class="staff-payment-section">
+          <div class="staff-page-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Monthly payment review</p>
+              <h2 class="display-heading">Review monthly<br><em>payments.</em></h2>
+            </div>
+            <p>Monthly slips are kept for payment records. Approve a student registration as Paid to unlock the Level 02 classroom.</p>
+          </div>
+          <div class="staff-summary" aria-live="polite">
+            <span id="monthly-payment-count">Loading monthly payments…</span>
+            <button type="button" class="button button-dark" id="refresh-monthly-payments">Refresh list</button>
+          </div>
+          <div class="review-list staff-review-list" id="staff-monthly-payments"></div>
+        </section>
+
+        <section class="staff-deletion-section">
+          <div class="staff-page-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Account requests</p>
+              <h2 class="display-heading">Deletion<br><em>requests.</em></h2>
+            </div>
+            <p>Verify the requester and retention requirements first. Handle the student’s payment files in Supabase Storage before deleting the user in Authentication → Users; Storage files do not cascade and may prevent Auth deletion. Deleting the Auth user removes the linked profile and LMS records.</p>
+          </div>
+          <div class="staff-summary" aria-live="polite">
+            <span id="deletion-request-count">Loading account requests…</span>
+            <button type="button" class="button button-dark" id="refresh-deletion-requests">Refresh list</button>
+          </div>
+          <div class="review-list staff-review-list" id="staff-deletion-requests"></div>
+        </section>
+
+        <section class="staff-material-section">
+          <div class="staff-page-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Learning materials</p>
+              <h2 class="display-heading">Share the<br><em>classroom.</em></h2>
+            </div>
+            <p>Publish live links and recordings with month-keyed PDF notes for students with an approved course registration.</p>
+          </div>
+          <div class="staff-material-grid">
+            <form class="workspace-panel lms-form staff-material-form" id="material-form">
+              <label>Course<select name="course_code" required><option value="level-01">Level 01 — Basic Cake Diploma</option><option value="level-02">Level 02 — Advanced Certificate in Cake Artistry & Decoration</option></select></label>
+              <label>Resource type<select name="kind" required><option value="live_class">Live online class</option><option value="recording">Lecture recording</option></select></label>
+              <p class="file-note" id="material-course-guidance">Level 01 is physical only; publish online classes and recordings for Level 02 only.</p>
+              <label>Class or recording title<input name="title" required maxlength="140" placeholder="e.g. Cake decorating — Week 1"></label>
+              <label>Secure live class or recording link<input name="url" type="url" required placeholder="https://..."></label>
+              <label><span id="material-date-label">Class date and time (optional)</span><input name="starts_at" type="datetime-local"></label>
+              <div id="recording-fields" hidden>
+                <label>Recording month<input name="month_key" type="month"></label>
+                <label>PDF notes<input name="notes_pdf" type="file" accept="application/pdf,.pdf"><span class="file-note">Required for monthly recordings · PDF · Max 20 MB · Stored privately.</span></label>
+              </div>
+              <label>Student notes or access information<textarea name="description" rows="3" maxlength="800" placeholder="What should students know before joining?"></textarea></label>
+              <button class="button button-red" type="submit">Share with approved students <span aria-hidden="true">↗</span></button>
+              <p class="lms-status" id="material-status" aria-live="polite"></p>
+            </form>
+            <section class="workspace-panel">
+              <span class="auth-index">CURRENTLY PUBLISHED</span>
+              <h3>Class links & recordings.</h3>
+              <div class="staff-materials" id="staff-materials"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="lms-footer"><a href="../index.html">THE QUEEN OF CAKE'S ACADEMY & CAMPUS</a><a href="../index.html#contact">Contact the academy ↗</a></footer>
+
+  <script src="../supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../portal-i18n.js" defer></script>
+  <script src="staff-dashboard.js" defer></script>
+</body>
+</html>

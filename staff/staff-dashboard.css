@@ -1,0 +1,62 @@
+.staff-gate { width: min(680px, calc(100% - 42px)); margin: 70px auto; padding: 38px; border: 1px solid var(--line); background: white; }
+.staff-gate .display-heading { margin: 18px 0; font-size: clamp(42px, 6vw, 64px); }
+.staff-gate .display-heading em, .staff-page-heading .display-heading em { color: var(--red); }
+.staff-gate > p:not(.eyebrow) { max-width: 470px; margin: 0 0 23px; color: var(--ink-soft); font-size: 12px; line-height: 1.8; }
+.staff-hero { min-height: 340px; display: flex; justify-content: space-between; align-items: center; gap: 35px; padding: 48px max(45px, calc((100% - 1190px) / 2)); color: white; background: linear-gradient(110deg, #171514 0%, #211c1a 72%, #541d21 100%); }
+.staff-hero > div:first-child { max-width: 620px; }
+.staff-hero h1 { margin: 0; font-family: var(--serif); font-size: clamp(52px, 7vw, 76px); font-weight: 400; letter-spacing: -.05em; line-height: .98; }
+.staff-hero h1 em { color: #db5a5e; font-weight: 400; }
+.staff-hero > div:first-child > p:last-child { max-width: 440px; margin: 18px 0 0; color: rgb(255 255 255 / 75%); font-size: 12px; line-height: 1.8; }
+.staff-identity { width: 235px; display: grid; justify-items: start; gap: 11px; padding: 20px; border: 1px solid rgb(255 255 255 / 24%); background: rgb(255 255 255 / 4%); }
+.staff-identity .auth-index { color: #db5a5e; }
+.staff-identity > strong { max-width: 100%; overflow-wrap: anywhere; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+.staff-identity > span:not(.auth-index) { color: rgb(255 255 255 / 66%); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+.staff-main { width: min(1190px, calc(100% - 90px)); margin: auto; padding: 66px 0 76px; }
+.staff-page-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 27px; }
+.staff-page-heading .eyebrow { margin-bottom: 14px; }
+.staff-page-heading .display-heading { font-size: clamp(40px, 5vw, 58px); }
+.staff-page-heading > p { max-width: 435px; margin: 0 0 5px; color: var(--ink-soft); font-size: 11px; line-height: 1.85; }
+.staff-alert { margin: 14px 0; padding: 12px 14px; border-left: 3px solid var(--red); color: #78262c; background: #f4e3e1; font-size: 10px; line-height: 1.7; overflow-wrap: anywhere; }
+.staff-summary { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin: 18px 0 13px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #6b635d; font-size: 10px; }
+.staff-summary .button { min-height: 34px; }
+.staff-review-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.staff-review-list .review-card { padding: 17px; background: white; }
+.staff-review-list .review-card > header strong { font-size: 18px; }
+.staff-review-list .review-card > p { font-size: 10px; }
+.mark-complete-button { min-height: 34px; margin-top: 11px; padding: 0 10px; border: 1px solid var(--red); color: white; background: var(--red); cursor: pointer; font-size: 8px; font-weight: 700; }
+.registration-issue-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 9px; margin-top: 13px; padding: 13px; border: 1px solid #e6d9d7; border-left: 3px solid var(--red); background: #fbf7f6; }
+.registration-issue-form label { display: grid; gap: 6px; color: #514944; font-size: 8px; font-weight: 700; letter-spacing: .06em; }
+.registration-issue-form input { width: 100%; min-height: 36px; padding: 7px 9px; border: 1px solid #d8d2cc; color: var(--ink); background: white; font: inherit; font-size: 10px; font-weight: 400; letter-spacing: 0; }
+.registration-issue-form input:focus { border-color: var(--red); outline: 2px solid rgb(152 42 49 / 12%); }
+.registration-issue-form .mark-complete-button { min-height: 36px; margin: 0; }
+.registration-issue-status { grid-column: 1 / -1; margin: 0; color: #78262c; font-size: 9px; line-height: 1.6; }
+.review-audit { margin-top: 12px !important; padding-top: 9px; border-top: 1px solid var(--line); color: #766e68 !important; }
+.staff-payment-section { margin-top: 68px; padding-top: 42px; border-top: 1px solid var(--line); }
+.staff-payment-section .staff-page-heading { margin-bottom: 20px; }
+.staff-deletion-section { margin-top: 68px; padding-top: 42px; border-top: 1px solid var(--line); }
+.staff-deletion-section .staff-page-heading { margin-bottom: 20px; }
+.staff-material-section { margin-top: 72px; padding-top: 46px; border-top: 1px solid var(--line); }
+.staff-material-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; }
+.staff-material-form { display: grid; gap: 14px; }
+.staff-material-form > label { display: grid; gap: 7px; color: #393431; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+.staff-material-form input, .staff-material-form select, .staff-material-form textarea { width: 100%; min-height: 43px; padding: 10px 11px; border: 1px solid #d8d2cc; color: var(--ink); background: white; font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.staff-material-form textarea { min-height: 77px; resize: vertical; }
+.staff-material-form input:focus, .staff-material-form select:focus, .staff-material-form textarea:focus { border-color: var(--red); outline: 2px solid rgb(152 42 49 / 12%); }
+.staff-material-form .button { justify-self: start; }
+.staff-material-form .lms-status { margin-top: 0; }
+.staff-material-grid > .workspace-panel > h3 { margin-top: 12px; }
+@media (max-width: 760px) {
+  .staff-gate { margin: 42px auto; padding: 25px 20px; }
+  .staff-hero { min-height: 0; display: grid; padding: 45px 23px; }
+  .staff-hero h1 { font-size: 54px; }
+  .staff-identity { width: 100%; grid-template-columns: 1fr auto; align-items: center; }
+  .staff-identity .auth-index, .staff-identity > strong, .staff-identity > span:not(.auth-index) { grid-column: 1; }
+  .staff-identity .button { grid-column: 2; grid-row: 1 / span 3; }
+  .staff-main { width: calc(100% - 42px); padding: 46px 0 55px; }
+  .staff-page-heading { display: block; }
+  .staff-page-heading > p { margin-top: 13px; }
+  .staff-review-list, .staff-material-grid { grid-template-columns: 1fr; }
+  .registration-issue-form { grid-template-columns: 1fr; }
+  .registration-issue-status { grid-column: auto; }
+  .staff-payment-section, .staff-deletion-section, .staff-material-section { margin-top: 53px; padding-top: 35px; }
+}
